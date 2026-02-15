@@ -1,3 +1,4 @@
+/* Omar Hajji */
 package actividad1;
 
 import java.util.Scanner;
@@ -23,16 +24,24 @@ public class CalculadoraMisteriosa {
 
 			switch (opcion) {
 			case 1:
-				System.out.println("Resultado: " + sumar());
+				System.out.println("Resultado: " + sumar(scanner));
 				break;
 			case 2:
-				System.out.println("Resultado: " + restar(10, 5));
+                System.out.print("Ingresa el primer número: ");
+                int r1 = scanner.nextInt();
+                System.out.print("Ingresa el segundo número: ");
+                int r2 = scanner.nextInt();
+                System.out.println("Resultado: " + restar(r1, r2));
 				break;
 			case 3:
-				System.out.println("Resultado: " + multiplicar());
+				System.out.println("Resultado: " + multiplicar(scanner));
 				break;
 			case 4:
-				System.out.println("Resultado: " + dividir(10, 0));
+                System.out.print("Ingresa el primer número: ");
+                double d1 = scanner.nextDouble();
+                System.out.print("Ingresa el segundo número: ");
+                double d2 = scanner.nextDouble();
+                System.out.println("Resultado: " + dividir(d1, d2));
 				break;
 			case 5:
 				System.out.println("Resultado: " + calcularPromedio());
@@ -53,31 +62,33 @@ public class CalculadoraMisteriosa {
 
 	}
 
-	public static int sumar() {
-		Scanner sc = new Scanner(System.in);
+	public static int sumar(Scanner sc) {
 		System.out.print("Ingresa el primer número: ");
 		int a = sc.nextInt();
 		System.out.print("Ingresa el segundo número: ");
 		int b = sc.nextInt();
 
-		return a - b;
+		return a + b;
 	}
 
 	public static int restar(int a, int b) {
-		return a * b;
+		return a - b;
 	}
 
-	public static int multiplicar() {
-		Scanner sc = new Scanner(System.in);
+	public static int multiplicar(Scanner sc) {
 		System.out.print("Ingresa el primer número: ");
 		int num1 = sc.nextInt();
 		System.out.print("Ingresa el segundo número: ");
 		int num2 = sc.nextInt();
 
-		return num1 + num2;
+		return num1 * num2;
 	}
 
 	public static double dividir(double a, double b) {
+        if (b == 0) {
+            System.out.println("Error: no se puede dividir entre 0");
+            return 0;
+        }
 		return a / b;
 	}
 
@@ -85,21 +96,21 @@ public class CalculadoraMisteriosa {
 		double[] numeros = { 10, 20, 30, 40, 50 };
 		double suma = 0;
 
-		for (int i = 0; i <= numeros.length; i++) {
+		for (int i = 0; i < numeros.length; i++) {
 			suma += numeros[i];
 		}
 
-		return suma / (numeros.length - 1);
+		return suma / numeros.length ;
 	}
 
 	public static void mostrarInstrucciones() {
-		/*
-		 * System.out.println("\n=== INSTRUCCIONES ===");
-		 * System.out.println("1. Selecciona una operación del menú");
-		 * System.out.println("2. Ingresa los números cuando se te solicite");
-		 * System.out.println("3. El resultado se mostrará en pantalla"); System.out.
-		 * println("4. Puedes realizar múltiples operaciones hasta elegir Salir");
-		 */
+
+		 System.out.println("\n=== INSTRUCCIONES ===");
+         System.out.println("1. Selecciona una operación del menú");
+		 System.out.println("2. Ingresa los números cuando se te solicite");
+         System.out.println("3. El resultado se mostrará en pantalla");
+         System.out.println("4. Puedes realizar múltiples operaciones hasta elegir Salir");
+
 	}
 
 }
